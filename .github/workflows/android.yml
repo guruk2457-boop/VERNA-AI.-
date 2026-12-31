@@ -55,7 +55,11 @@ jobs:
       - name: Build frontend
         working-directory: frontend
         run: npm run build:tauri
-
+      - name: Regenerate Android project
+        working-directory: android
+        run: |
+          rm -rf src-tauri/gen/android
+          ../frontend/node_modules/.bin/tauri android init --ci --skip-targets-install
       - name: Build VERNA APK
         working-directory: android
         run: ../frontend/node_modules/.bin/tauri android build --apk --debug --target aarch64
