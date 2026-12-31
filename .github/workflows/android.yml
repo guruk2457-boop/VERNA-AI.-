@@ -72,11 +72,17 @@ jobs:
           file = Path(sys.argv[1])
           cli = sys.argv[2]
           text = file.read_text()
-          old = 'val args = listOf("../../frontend/node_modules/@tauri-apps/cli/tauri.js", "android", "android-studio-script");'
-          new = f'val args = listOf("{cli}", "android", "android-studio-script");'
-          if old not in text:
-              raise SystemExit("Expected Tauri CLI line not found")
-          file.write_text(text.replace(old, new, 1))
+
+          text = text.replace(
+              '"../../frontend/node_modules/@tauri-apps/cli/tauri.js"',
+              f'"{cli}"'
+          )
+
+          if cli not in text:
+              raise SystemExit("Tauri CLI path was not updated")
+
+          file.write_text(text)
+          print("Tauri CLI path updated successfully")
           PY
       - name: Build VERNA APK
         working-directory: android
